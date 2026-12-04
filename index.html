@@ -302,6 +302,90 @@ html, body { overflow-x: hidden; }
 .btn-next { animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px #34d39944; } }
 
+.sms-done { flex-direction: column; gap: 2px; }
+.sms-l { display: inline-flex; align-items: center; gap: 8px; }
+.sms-done small { font-weight: 500; font-size: 12px; opacity: .8; }
+
+/* ---------- attendance (update 3) ---------- */
+.att-tabs { margin-bottom: 12px; }
+.att-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.att-clock { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.att-stat { text-align: right; font-weight: 700; font-size: 17px; }
+.att-stat small, .att-pay small, .att-big small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+.att-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.att-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; padding: 12px 8px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font: inherit; cursor: pointer; text-align: center; }
+.att-btn svg { width: 26px; height: 26px; color: var(--brand); }
+.att-btn b { font-size: 16px; }
+.att-btn small { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.att-btn.next { background: linear-gradient(135deg, #34d39926, #0ea5e926); border-color: var(--ok); }
+.att-btn.next svg { color: var(--ok); }
+.att-btn.done { background: #34d39914; border-color: #34d39966; opacity: 1; }
+.att-btn.done svg, .att-btn.done small { color: var(--ok); }
+.att-btn.done small { font-size: 16px; font-weight: 700; }
+.att-btn:disabled:not(.done) { opacity: .45; }
+.att-btn:active:not(:disabled) { transform: scale(.98); }
+.att-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.att-row2 .field { margin-bottom: 0; }
+.att-note-ok { background: #fb923c14; border: 1px solid #fb923c44; color: var(--orange); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px; }
+.att-note-ok a { color: var(--orange); text-decoration: underline; font-weight: 700; }
+.att-mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.att-mnav b { font-size: 16px; }
+.att-mnav .icon-btn { width: 42px; height: 42px; }
+.att-mnav .icon-btn:disabled { opacity: .35; }
+.icon-btn.flip svg { transform: rotate(180deg); }
+.att-dpick { position: relative; text-align: center; cursor: pointer; flex: 1; }
+.att-dpick small { display: block; color: var(--muted); font-size: 12px; }
+.att-dpick input { position: absolute; inset: 0; opacity: 0; width: 100%; }
+.att-stats .stat { cursor: default; }
+.att-stats .stat b small { font-size: 13px; margin-left: 1px; color: var(--muted); }
+.att-days { display: flex; flex-direction: column; }
+.att-day { display: grid; grid-template-columns: 84px 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.att-day.tap { grid-template-columns: 84px 1fr auto 18px; cursor: pointer; }
+.att-day:last-child { border-bottom: 0; }
+.att-day .d { font-weight: 700; }
+.att-day.sun .d { color: var(--warn); }
+.att-day .t { min-width: 0; color: var(--text); }
+.att-day .h { text-align: right; font-weight: 700; white-space: nowrap; }
+.att-day .h small { display: block; color: var(--ok); font-weight: 600; font-size: 11.5px; }
+.att-day > svg { width: 16px; height: 16px; color: var(--faint); }
+.faint { color: var(--faint); }
+.att-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; margin-left: 6px; text-transform: uppercase; letter-spacing: .02em; }
+.att-tag.half { background: #fb923c22; color: var(--orange); }
+.att-tag.leave { background: #f8717122; color: var(--danger); margin-left: 0; }
+.att-tag.sun { background: #fbbf2422; color: var(--warn); }
+.urow.tap { cursor: pointer; }
+.att-st { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; text-transform: uppercase; letter-spacing: .03em; }
+.att-in { background: #34d39922; color: var(--ok); }
+.att-out { background: #818cf822; color: var(--info); }
+.att-done { background: #8a99b322; color: var(--muted); }
+.att-none { background: #f8717118; color: var(--danger); }
+.att-leave { background: #fbbf2422; color: var(--warn); }
+.att-half { background: #fb923c22; color: var(--orange); }
+.att-pay { text-align: right; font-weight: 700; white-space: nowrap; }
+.att-big { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ok); margin: 6px 0 12px; }
+.att-lines { border-top: 1px solid var(--line); }
+.att-l { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.att-l span { color: var(--muted); }
+.att-l b { white-space: nowrap; }
+.att-l.neg b { color: var(--danger); }
+.att-l.tot { border-bottom: 0; font-size: 16px; }
+.att-l.tot span { color: var(--text); font-weight: 700; }
+.att-l.tot b { color: var(--ok); }
+.att-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.att-time { display: flex; gap: 6px; }
+.att-time .input { min-width: 0; }
+.att-clear { flex: 0 0 40px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); border-radius: 12px; cursor: pointer; }
+.att-checks { display: flex; gap: 18px; margin: 2px 0 14px; font-weight: 600; }
+.att-checks label { display: flex; align-items: center; gap: 8px; }
+.att-checks input { width: 20px; height: 20px; accent-color: var(--brand-2); }
+.att-hist h4 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.att-h { font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.att-h small { display: block; color: var(--muted); }
+@media (max-width: 360px) { .att-day { grid-template-columns: 70px 1fr auto; } .att-day.tap { grid-template-columns: 70px 1fr auto 16px; } .att-clock { font-size: 28px; } }
+.att-row2 > * { min-width: 0; }
+.att-row2 .btn { white-space: normal; text-align: center; line-height: 1.25; }
+
 </style>
 </head>
 <body>
@@ -363,11 +447,15 @@ html, body { overflow-x: hidden; }
     'This needs the latest database update (update-2 SQL)': 'இதற்கு சமீபத்திய தரவுத்தள புதுப்பிப்பு தேவை (update-2 SQL)',
     'You can only edit tickets you created or are assigned to': 'நீங்கள் உருவாக்கிய அல்லது உங்களுக்கு ஒதுக்கப்பட்ட டிக்கெட்டுகளை மட்டுமே திருத்தலாம்',
     'Only new camera photos are allowed': 'புதிய கேமரா புகைப்படங்கள் மட்டுமே அனுமதிக்கப்படும்',
-    'Zoom': 'பெரிதாக்கு', 'Send both SMS': 'இரண்டு SMS-ம் அனுப்பு', 'or send one at a time': 'அல்லது ஒவ்வொன்றாக அனுப்பவும்', 'Next: SMS field engineer': 'அடுத்து: கள பொறியாளருக்கு SMS', 'Both SMS opened': 'இரண்டு SMS-ம் திறக்கப்பட்டது', 'Field engineer': 'கள பொறியாளர்', 'Office staff': 'அலுவலக ஊழியர்', 'Admin': 'நிர்வாகி',
+    'Zoom': 'பெரிதாக்கு', 'Problem not solved?': 'பிரச்சனை தீரவில்லையா?', 'You can reopen this complaint today only.': 'இன்று மட்டுமே இந்த புகாரை மீண்டும் திறக்கலாம்.', 'Reopen complaint': 'புகாரை மீண்டும் திற',
+    'Tell us what is still wrong. Our team will contact you.': 'இன்னும் என்ன பிரச்சனை என்று சொல்லுங்கள். எங்கள் குழு உங்களைத் தொடர்பு கொள்ளும்.', 'e.g. Internet still not working': 'எ.கா. இணையம் இன்னும் வேலை செய்யவில்லை',
+    'Complaint reopened. We will contact you soon.': 'புகார் மீண்டும் திறக்கப்பட்டது. விரைவில் தொடர்பு கொள்வோம்.', 'This complaint is already open': 'இந்த புகார் ஏற்கனவே திறந்துள்ளது',
+    'Reopen is only possible on the day the complaint was closed. Please call us to register a new complaint.': 'புகார் மூடப்பட்ட அதே நாளில் மட்டுமே மீண்டும் திறக்க முடியும். புதிய புகாருக்கு எங்களை அழைக்கவும்.',
+    'Customer': 'வாடிக்கையாளர்', 'reopened the ticket (tracking link)': 'டிக்கெட்டை மீண்டும் திறந்தார் (கண்காணிப்பு இணைப்பு)', 'Tap again to resend': 'மீண்டும் அனுப்ப மீண்டும் அழுத்தவும்', 'Send both SMS': 'இரண்டு SMS-ம் அனுப்பு', 'or send one at a time': 'அல்லது ஒவ்வொன்றாக அனுப்பவும்', 'Next: SMS field engineer': 'அடுத்து: கள பொறியாளருக்கு SMS', 'Both SMS opened': 'இரண்டு SMS-ம் திறக்கப்பட்டது', 'Field engineer': 'கள பொறியாளர்', 'Office staff': 'அலுவலக ஊழியர்', 'Admin': 'நிர்வாகி',
     'attends complaints and updates field jobs ·': 'புகார்களுக்குச் சென்று கள வேலைகளைப் புதுப்பிப்பார் ·', 'logs and assigns tickets': 'டிக்கெட்டுகளைப் பதிவு செய்து ஒதுக்குவார்', 'also approves accounts and deletes tickets.': 'கணக்குகளை அங்கீகரித்து டிக்கெட்டுகளை நீக்குவார்.', 'This mobile already has an open ticket': 'இந்த மொபைலுக்கு ஏற்கனவே திறந்த டிக்கெட் உள்ளது',
     // shell
     'Tickets': 'டிக்கெட்டுகள்', 'My jobs': 'என் வேலைகள்', 'Team': 'குழு', 'Account': 'கணக்கு', 'Refresh': 'புதுப்பி',
-    'Complaints': 'புகார்கள்', 'Log out': 'வெளியேறு', 'Export all tickets (CSV / Excel)': 'அனைத்து டிக்கெட்டுகளையும் ஏற்றுமதி (CSV / Excel)',
+    'Complaints': 'புகார்கள்', 'Log out': 'வெளியேறு', 'Export all tickets (CSV / Excel)': 'டிக்கெட்டுகளை ஏற்றுமதி (Excel)',
     // list
     'Pending': 'நிலுவை', 'On site': 'தளத்தில்', 'Closed': 'மூடியது', 'All': 'மொத்தம்',
     'Name, ID, mobile, area…': 'பெயர், ஐடி, மொபைல், பகுதி…',
@@ -446,7 +534,9 @@ html, body { overflow-x: hidden; }
     [/^Close ticket #(\d+) now\?$/, 'டிக்கெட் #$1 ஐ இப்போது மூடவா?'],
     [/^(\d+) photo\(s\) · tap for another$/, '$1 புகைப்படம் · மேலும் எடுக்க அழுத்தவும்'],
     [/^SMS customer · (.+)$/, 'வாடிக்கையாளருக்கு SMS · $1'],
-    [/^SMS engineer · (.+)$/, 'பொறியாளருக்கு SMS · $1'],
+    [/^SMS field engineer · (.+)$/, 'கள பொறியாளருக்கு SMS · $1'],
+    [/^SMS to customer opened · (.+)$/, 'வாடிக்கையாளருக்கு SMS அனுப்பப்பட்டது · $1'],
+    [/^SMS to field engineer opened · (.+)$/, 'கள பொறியாளருக்கு SMS அனுப்பப்பட்டது · $1'],
     [/^(.+) has no mobile number saved, so no SMS to the engineer\.$/, '$1 க்கு மொபைல் எண் இல்லை, எனவே பொறியாளருக்கு SMS இல்லை.'],
     [/^Complaint #(\d+)$/, 'புகார் #$1'],
     [/^(.+) · registered (.+)$/, '$1 · $2 அன்று பதிவு'],
@@ -553,6 +643,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (/already registered|already exists|Database error saving new user|duplicate key/i.test(m)) return 'That username is taken';
     if (/JWT|not authenticated|Please log in/i.test(m)) return 'Please log in';
     if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return 'No internet. Check your signal and try again.';
+    if (/att_|attendance|pay_settings|pay_month/i.test(m) && /Could not find|schema cache|does not exist/i.test(m)) return 'Attendance is not set up yet. Run the attendance SQL in Supabase first.';
     if (/Could not find the function|schema cache/i.test(m)) return 'This needs the latest database update (update-2 SQL)';
     return m.replace(/^.*?ERROR:\s*/, '');
   };
@@ -621,10 +712,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (p === '/api/reset') {
         const { data, error } = await sb.rpc('reset_password_self', { p_username: String(b.username || ''), p_mobile: String(b.mobile || ''), p_new: String(b.password || '') });
         if (error) throw error;
-        if (data !== 'ok') return fail(400, data || 'Could not reset password');
-        return { ok: true };
+        if (data !== 'ok' && !/^Request sent/.test(data || '')) return fail(400, data || 'Could not reset password');
+        return { ok: true, pending: data !== 'ok', message: data };
       }
 
+      if ((m = p.match(/^\/api\/track\/([\w-]{10,64})\/reopen$/))) {
+        const { data, error } = await sb.rpc('track_reopen', { p_token: m[1], p_reason: String(b.reason || '') });
+        if (error) throw error;
+        if (data !== 'ok') return fail(400, data || 'Could not reopen');
+        return { ok: true };
+      }
       if ((m = p.match(/^\/api\/track\/([\w-]{10,64})$/))) {
         const { data, error } = await sb.rpc('track_ticket', { p_token: m[1] });
         if (error) throw error;
@@ -642,6 +739,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (error) throw error;
         data.sort((a, z) => (z.status === 'pending') - (a.status === 'pending'));
         return { users: data.filter((u) => mgr || u.status === 'active').map(pub) };
+      }
+      if (p === '/api/pwrequests') {
+        const { data, error } = await sb.rpc('password_requests_list');
+        if (error) throw error; return { requests: data || [] };
+      }
+      if ((m = p.match(/^\/api\/pwrequests\/(\d+)$/))) {
+        const { error } = await sb.rpc('password_request_decide', { p_id: Number(m[1]), p_approve: !!b.approve });
+        if (error) throw error; return { ok: true };
       }
       if (p === '/api/password') {
         const { error } = await sb.auth.updateUser({ password: String(b.password || '') });
@@ -755,6 +860,63 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (pth) await sb.storage.from('photos').remove([pth]);
         return { ok: true };
       }
+      // ---------- attendance (update 3) ----------
+      if (p.startsWith('/api/att/')) {
+        const admin = me.role === 'admin';
+        const now = async () => { const { data, error } = await sb.rpc('att_now'); if (error) throw error; return data; };
+        const ymOk = (v) => (/^\d{4}-\d{2}$/.test(v || '') ? v : null);
+        const range = (ym) => { const [y, mo] = ym.split('-').map(Number); const nx = new Date(Date.UTC(y, mo, 1)).toISOString().slice(0, 10); return [ym + '-01', nx]; };
+        const ok = (r) => { if (r.error) throw r.error; return r.data; };
+        const people = async () => (ok(await sb.from('profiles').select('*').order('name'))).map(pub);
+        if (p === '/api/att/me') {
+          const n = await now(); const ym = ymOk(qs.get('month')) || String(n.today).slice(0, 7); const [a, z] = range(ym);
+          const [days, fut] = await Promise.all([
+            sb.from('attendance').select('*').eq('user_id', me.id).gte('day', a).lt('day', z),
+            sb.from('attendance').select('*').eq('user_id', me.id).gte('day', n.today).order('day'),
+          ]);
+          const up = ok(fut);
+          return { now: n, month: ym, days: ok(days), today: up.find((r) => r.day === n.today) || null, upcoming: up.filter((r) => r.day > n.today) };
+        }
+        if (p === '/api/att/punch') {
+          const { data, error } = await sb.rpc('att_punch', { p_kind: String(b.kind || ''), p_day: b.day || null, p_note: b.note || null,
+            p_lat: Number.isFinite(b.lat) ? b.lat : null, p_lng: Number.isFinite(b.lng) ? b.lng : null });
+          if (error) throw error; return { row: data };
+        }
+        if (!admin) return fail(403, 'Admins only');
+        if (p === '/api/att/board') {
+          const n = await now(); const day = /^\d{4}-\d{2}-\d{2}$/.test(qs.get('day') || '') ? qs.get('day') : n.today;
+          const [users, rows] = await Promise.all([people(), sb.from('attendance').select('*').eq('day', day)]);
+          return { now: n, day, users, rows: ok(rows) };
+        }
+        if (p === '/api/att/month') {
+          const n = await now(); const ym = ymOk(qs.get('month')) || String(n.today).slice(0, 7); const [a, z] = range(ym);
+          const [users, rows, pay, extras] = await Promise.all([people(),
+            sb.from('attendance').select('*').gte('day', a).lt('day', z).order('day'),
+            sb.from('pay_settings').select('*'), sb.from('pay_month').select('*').eq('month', a)]);
+          return { now: n, month: ym, users, rows: ok(rows), pay: ok(pay), extras: ok(extras) };
+        }
+        if (p === '/api/att/edits') {
+          const r = ok(await sb.from('att_edits').select('*, u:profiles!att_edits_edited_by_fkey(name)').eq('user_id', qs.get('user_id')).eq('day', qs.get('day')).order('id', { ascending: false }));
+          return { edits: r.map(({ u, ...e }) => ({ ...e, user_name: u?.name || '' })) };
+        }
+        if (p === '/api/att/edit') {
+          ok(await sb.rpc('att_admin_set', { p_user: b.user_id, p_day: b.day, p_morning_in: b.morning_in || null, p_morning_out: b.morning_out || null,
+            p_afternoon_in: b.afternoon_in || null, p_afternoon_out: b.afternoon_out || null, p_half: !!b.half, p_leave: !!b.on_leave, p_note: b.note || null, p_reason: b.reason || null }));
+          return { ok: true };
+        }
+        if (p === '/api/att/pay') {
+          ok(await sb.rpc('pay_set', { p_user: b.user_id, p_salary: b.salary, p_free_leaves: b.free_leaves, p_per_day: b.per_day, p_ot_rate: b.ot_rate, p_sunday_rate: b.sunday_rate, p_work_hours: b.work_hours }));
+          return { ok: true };
+        }
+        if (p === '/api/att/extras') {
+          ok(await sb.rpc('pay_month_set', { p_user: b.user_id, p_month: b.month + '-01', p_allowance: b.allowance, p_leave_exemption: b.leave_exemption, p_other_bonus: b.other_bonus, p_other_label: b.other_label || null, p_loan: b.loan, p_loan_balance: b.loan_balance, p_sunday_days: b.sunday_days ?? null }));
+          return { ok: true };
+        }
+        if (p === '/api/att/settings') {
+          if (method === 'POST') { ok(await sb.rpc('att_settings_set', { p_geo: !!b.geo_required, p_lat: b.office_lat ?? null, p_lng: b.office_lng ?? null, p_radius: b.radius_m ?? null })); return { ok: true }; }
+          return { settings: ok(await sb.from('att_settings').select('*').eq('id', 1).maybeSingle()) || { geo_required: false, radius_m: 300 } };
+        }
+      }
       return fail(404, 'Not found');
     } catch (e) {
       return fail(400, msg(e));
@@ -776,6 +938,522 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   window.DEMO = { isDemo: false, request, exportCsv, photoUrl: (id) => urlCache.get(Number(id)) || '', loginHint: '' };
 })();
+
+</script><script>
+'use strict';
+/* FibreDesk – staff attendance (update 3). Uses helpers from app.js ($, esc, icon, api, shell, openSheet, toast…). */
+
+const ATT_KINDS = [
+  ['morning_in', 'Morning In'], ['morning_out', 'Morning Out'],
+  ['afternoon_in', 'Afternoon In'], ['afternoon_out', 'Afternoon Out'],
+];
+const EXCELJS_URL = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+
+// ---------- small date/time helpers (all attendance times are India time, as text "HH:MM:SS") ----------
+const tMin = (t) => { if (!t) return null; const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const t12 = (t) => { const m = tMin(t); if (m == null) return ''; const h = Math.floor(m / 60), mm = m % 60; return `${(h % 12) || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const hm = (mins) => { mins = Math.round(mins || 0); return mins ? `${Math.floor(mins / 60)} h ${String(mins % 60).padStart(2, '0')} m` : '0 h'; };
+const dParse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dStr = (dt) => dayKey(dt);
+const addDays = (s, n) => { const d = dParse(s); d.setDate(d.getDate() + n); return dStr(d); };
+const monthOf = (s) => s.slice(0, 7);
+const monthDays = (ym) => { const [y, m] = ym.split('-').map(Number); const n = new Date(y, m, 0).getDate(); return Array.from({ length: n }, (_, i) => `${ym}-${String(i + 1).padStart(2, '0')}`); };
+const addMonths = (ym, n) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return dStr(d).slice(0, 7); };
+const monthName = (ym) => dParse(ym + '-01').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const dayLabel = (s) => dParse(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const dayLong = (s) => dParse(s).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+const isSunday = (s) => dParse(s).getDay() === 0;
+const money = (n) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || 'Staff';
+
+// ---------- the salary rules, same as the Excel sheet ----------
+function dayMins(r) {
+  if (!r) return 0;
+  let m = 0;
+  if (r.morning_in && r.morning_out) m += Math.max(0, tMin(r.morning_out) - tMin(r.morning_in));
+  if (r.afternoon_in && r.afternoon_out) m += Math.max(0, tMin(r.afternoon_out) - tMin(r.afternoon_in));
+  return m;
+}
+const worked = (r) => !!(r && !r.on_leave && (r.morning_in || r.afternoon_in));
+function calcMonth(ym, rows, pay, extra) {
+  pay = pay || {}; extra = extra || {};
+  const workMins = (Number(pay.work_hours) || 8) * 60;
+  const by = {}; rows.forEach((r) => { if (monthOf(r.day) === ym) by[r.day] = r; });
+  const days = monthDays(ym).map((d) => {
+    const r = by[d] || null; const mins = dayMins(r);
+    return { day: d, r, mins, ot: mins > workMins ? mins - workMins : 0 };
+  });
+  const half = days.filter((x) => x.r?.half).length;
+  const leave = days.filter((x) => x.r?.on_leave).length;
+  const totalMins = days.reduce((n, x) => n + x.mins, 0);
+  const otMins = days.reduce((n, x) => n + x.ot, 0);
+  const present = days.filter((x) => worked(x.r)).length;
+  const sundaysWorked = days.filter((x) => isSunday(x.day) && worked(x.r)).length;
+  const sundays = extra.sunday_days != null && extra.sunday_days !== '' ? Number(extra.sunday_days) : sundaysWorked;
+  const workdays = days.filter((x) => !isSunday(x.day)).length;
+  const salary = Number(pay.salary) || 0;
+  const perDay = pay.per_day != null && pay.per_day !== '' ? Number(pay.per_day) : salary / 30;
+  const free = pay.free_leaves != null && pay.free_leaves !== '' ? Number(pay.free_leaves) : 1;
+  const cutDays = Math.max(0, leave + 0.5 * half - free);
+  const deduction = cutDays * perDay;
+  const otRate = pay.ot_rate != null ? Number(pay.ot_rate) : 70, sundayRate = pay.sunday_rate != null ? Number(pay.sunday_rate) : 400;
+  const otBonus = otMins < 30 ? 0 : Math.floor((otMins + 30) / 60) * otRate;
+  const sundayBonus = sundays * sundayRate;
+  const allowance = Number(extra.allowance) || 0, exemption = Number(extra.leave_exemption) || 0;
+  const other = Number(extra.other_bonus) || 0, loan = Number(extra.loan) || 0;
+  const afterLeave = salary - deduction + otBonus;
+  const payable = salary + allowance + sundayBonus + otBonus + exemption + other - deduction - loan;
+  return { ym, days, half, leave, totalMins, otMins, present, sundays, sundaysWorked, workdays, salary, perDay, free, cutDays, deduction, otBonus, sundayBonus, allowance, exemption, other, loan, afterLeave, payable, hasPay: salary > 0,
+    otRate, sundayRate, workHours: workMins / 60, otherLabel: extra.other_label || '', loanBalance: extra.loan_balance ?? null };
+}
+
+function dayStatus(r) {
+  if (!r) return ['Not marked', 'att-none'];
+  if (r.on_leave) return ['Leave', 'att-leave'];
+  if (r.afternoon_in && !r.afternoon_out) return ['In', 'att-in'];
+  if (r.afternoon_out) return ['Gone home', 'att-done'];
+  if (r.morning_in && !r.morning_out) return ['In', 'att-in'];
+  if (r.morning_out) return ['Lunch break', 'att-out'];
+  return [r.half ? 'Half day' : 'Not marked', r.half ? 'att-half' : 'att-none'];
+}
+const timesLine = (r, sep = ' · ') => {
+  if (!r || r.on_leave) return r?.note ? esc(r.note) : '';
+  const a = [];
+  if (r.morning_in || r.morning_out) a.push(`${t12(r.morning_in) || '–'} to ${t12(r.morning_out) || '…'}`);
+  if (r.afternoon_in || r.afternoon_out) a.push(`${t12(r.afternoon_in) || '–'} to ${t12(r.afternoon_out) || '…'}`);
+  return a.join(sep);
+};
+const tags = (r, d) => `${r?.half ? '<span class="att-tag half">Half day</span>' : ''}${r?.on_leave ? '<span class="att-tag leave">Leave</span>' : ''}${isSunday(d) && worked(r) ? '<span class="att-tag sun">Sunday</span>' : ''}`;
+
+// ---------- page ----------
+const attState = { tab: null, day: null, month: null, staff: null };
+async function renderAttendance() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const admin = state.user.role === 'admin';
+  if (attState.uid !== state.user.id) Object.assign(attState, { uid: state.user.id, day: null, month: null });
+  let tab = parts[1] || (admin ? 'today' : 'me');
+  if (!admin) tab = 'me';
+  attState.tab = tab;
+  const tabs = admin ? `<div class="datebar att-tabs">${[['today', 'Today'], ['month', 'Month & salary'], ['me', 'My attendance']].map(([k, l]) => `<button class="pill ${tab === k || (k === 'month' && tab === 'staff') ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : '';
+  shell('Attendance', `${tabs}<div id="att-body"><div class="skeleton" style="height:240px"></div></div>`, 'att');
+  document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { location.hash = '#/att/' + b.dataset.tab; });
+  try {
+    if (tab === 'today') await attBoard();
+    else if (tab === 'month') await attMonth();
+    else if (tab === 'staff') await attStaff(parts[2], parts[3]);
+    else await attMe();
+  } catch (e) { $('#att-body').innerHTML = `<div class="empty">${icon('alert')}<div>${esc(e.message)}</div></div>`; }
+}
+
+// ---------- staff: my attendance ----------
+let attClockT;
+async function attMe() {
+  const ym = attState.month || null;
+  const d = await api('/api/att/me' + (ym ? '?month=' + ym : ''));
+  const today = d.now.today; const month = ym || monthOf(today); attState.month = month;
+  const r = d.today || {};
+  const sum = calcMonth(month, d.days, null, null);
+  const allow = {
+    morning_in: !r.morning_in && !r.afternoon_in,
+    morning_out: !!r.morning_in && !r.morning_out,
+    afternoon_in: !r.afternoon_in && !(r.morning_in && !r.morning_out),
+    afternoon_out: !!r.afternoon_in && !r.afternoon_out,
+  };
+  const next = r.on_leave ? null : ATT_KINDS.find(([k]) => allow[k])?.[0];
+  const btn = ([k, l]) => r[k]
+    ? `<button class="att-btn done" disabled>${icon('check')}<b>${l}</b><small>${t12(r[k])}</small></button>`
+    : `<button class="att-btn ${k === next ? 'next btn-next' : ''}" data-punch="${k}" ${allow[k] && !r.on_leave ? '' : 'disabled'}>${icon(k.endsWith('in') ? 'att' : 'logout')}<b>${l}</b><small>${k === next ? 'Tap to mark' : 'Not yet'}</small></button>`;
+  const upcoming = (d.upcoming || []).filter((x) => x.on_leave || x.half);
+  $('#att-body').innerHTML = `
+    <section class="panel att-today">
+      <div class="att-head"><div><div class="note">${esc(dayLong(today))}</div><div class="att-clock" id="att-clock">${t12(d.now.time)}</div></div>
+        <div class="att-stat">${hm(dayMins(r))}<small>worked today</small></div></div>
+      ${r.on_leave ? `<div class="warnbox" style="margin:0 0 12px">You marked <b>leave</b> for today${r.note ? ': ' + esc(r.note) : ''}. <a href="#" id="att-cancel-today">Cancel leave</a></div>` : ''}
+      ${r.half && !r.on_leave ? `<div class="att-note-ok">Today is marked as a <b>half day</b>. <a href="#" data-cancel-half="${today}">Undo</a></div>` : ''}
+      <div class="att-grid">${ATT_KINDS.map(btn).join('')}</div>
+      <p class="note" style="margin:10px 0 0">The time is taken from the server clock, not your phone.${d.now.geo_required ? ' You must be at the office to mark In.' : ''} Wrong entry? Ask the admin to fix it.</p>
+      <div class="att-row2">
+        <button class="btn btn-ghost" id="att-leave">${icon('cal')}Leave</button>
+        <button class="btn btn-ghost" id="att-half">${icon('clock')}Half day</button>
+      </div>
+    </section>
+    ${upcoming.length ? `<section class="panel"><h4>Coming up</h4>${upcoming.map((x) => `<div class="att-day"><div class="d">${esc(dayLabel(x.day))}</div><div class="t">${x.on_leave ? 'Leave' : 'Half day'}${x.note ? ' · ' + esc(x.note) : ''}</div><button class="btn btn-ghost btn-sm" data-cancel-${x.on_leave ? 'leave' : 'half'}="${x.day}">Cancel</button></div>`).join('')}</section>` : ''}
+    ${monthPanel(month, sum, false, today)}`;
+  clearInterval(attClockT);
+  const base = Date.now(); const start = tMin(d.now.time) * 60 + Number(String(d.now.time).split(':')[2] || 0);
+  attClockT = setInterval(() => {
+    const el = $('#att-clock'); if (!el) return clearInterval(attClockT);
+    const s = (start + Math.floor((Date.now() - base) / 1000)) % 86400;
+    el.textContent = t12(`${Math.floor(s / 3600)}:${Math.floor((s % 3600) / 60)}`);
+  }, 5000);
+  document.querySelectorAll('[data-punch]').forEach((b) => b.onclick = () => punchSheet(b.dataset.punch, d.now.geo_required));
+  $('#att-leave').onclick = () => leaveSheet('leave', today);
+  $('#att-half').onclick = () => leaveSheet('half', today);
+  if ($('#att-cancel-today')) $('#att-cancel-today').onclick = (e) => { e.preventDefault(); punch('cancel_leave', { day: today }, 'Leave cancelled'); };
+  document.querySelectorAll('[data-cancel-leave]').forEach((b) => b.onclick = (e) => { e.preventDefault(); punch('cancel_leave', { day: b.dataset.cancelLeave }, 'Leave cancelled'); });
+  document.querySelectorAll('[data-cancel-half]').forEach((b) => b.onclick = (e) => { e.preventDefault(); punch('cancel_half', { day: b.dataset.cancelHalf }, 'Half day cancelled'); });
+  bindMonthNav(() => attMe());
+}
+
+function monthPanel(month, sum, admin, today) {
+  const days = sum.days.filter((x) => x.day <= (today || '9999') || x.r).slice().reverse();
+  return `<section class="panel">
+    <div class="att-mnav"><button class="icon-btn" data-mnav="-1" aria-label="Previous month">${icon('back')}</button><b>${esc(monthName(month))}</b><button class="icon-btn flip" data-mnav="1" aria-label="Next month">${icon('back')}</button></div>
+    <div class="stats att-stats">
+      <div class="stat"><b>${sum.present}</b><span>Days worked</span></div>
+      <div class="stat"><b>${sum.half}</b><span>Half days</span></div>
+      <div class="stat"><b>${sum.leave}</b><span>Leaves</span></div>
+      <div class="stat"><b>${Math.floor(sum.totalMins / 60)}<small>h</small></b><span>Total hours</span></div>
+    </div>
+    ${sum.otMins ? `<p class="note" style="margin:-4px 0 10px">Extra time (OT): ${hm(sum.otMins)}${sum.sundays ? ` · Sundays worked: ${sum.sundays}` : ''}</p>` : sum.sundays ? `<p class="note" style="margin:-4px 0 10px">Sundays worked: ${sum.sundays}</p>` : ''}
+    <div class="att-days">${days.length ? days.map((x) => `<div class="att-day ${admin ? 'tap' : ''} ${isSunday(x.day) ? 'sun' : ''}" ${admin ? `data-edit-day="${x.day}"` : ''}>
+        <div class="d">${esc(dayLabel(x.day))}</div>
+        <div class="t">${timesLine(x.r, '<br>') || (x.r?.on_leave ? '' : `<span class="faint">${isSunday(x.day) ? 'Sunday' : 'No entry'}</span>`)}${tags(x.r, x.day)}</div>
+        <div class="h">${x.mins ? hm(x.mins) : ''}${x.ot ? `<small>OT ${hm(x.ot)}</small>` : ''}</div>
+        ${admin ? icon('edit') : ''}</div>`).join('') : '<div class="empty" style="padding:20px">No days yet.</div>'}</div>
+  </section>`;
+}
+function bindMonthNav(reload) {
+  document.querySelectorAll('[data-mnav]').forEach((b) => b.onclick = () => { attState.month = addMonths(attState.month, Number(b.dataset.mnav)); reload(); });
+}
+
+function punchSheet(kind, geo) {
+  const label = ATT_KINDS.find(([k]) => k === kind)[1];
+  openSheet(`<h3>Mark ${esc(label)}?</h3><p class="sub">The time is saved from the server clock when you tap the button.</p>
+    <div class="err" id="pu-err"></div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><button class="btn btn-ghost" id="pu-no">Cancel</button><button class="btn btn-ok" id="pu-yes">${icon('check')}Mark ${esc(label)}</button></div>`);
+  $('#pu-no').onclick = closeSheet;
+  $('#pu-yes').onclick = async (e) => {
+    e.currentTarget.disabled = true; e.currentTarget.innerHTML = `${icon('clock')}Saving…`;
+    const pos = geo && kind.endsWith('_in') ? await getPosition() : null;
+    try {
+      const { row } = await api('/api/att/punch', { method: 'POST', body: { kind, ...(pos || {}) } });
+      closeSheet(); toast(`${label} marked at ${t12(row[kind])}`); attMe();
+    } catch (err) { $('#pu-err').textContent = err.message; $('#pu-yes').disabled = false; $('#pu-yes').innerHTML = `${icon('check')}Mark ${esc(label)}`; }
+  };
+}
+
+async function punch(kind, body, msg) {
+  try { await api('/api/att/punch', { method: 'POST', body: { kind, ...body } }); closeSheet(); toast(msg); attMe(); }
+  catch (e) { toast(e.message, true); }
+}
+
+function leaveSheet(kind, today) {
+  const tom = addDays(today, 1);
+  openSheet(`<h3>${kind === 'leave' ? 'Mark leave' : 'Mark half day'}</h3>
+    <p class="sub">${kind === 'leave' ? 'A full day off.' : 'You work only the morning or only the afternoon.'} You can cancel it until the day is over.</p>
+    <div class="field"><label>Which day?</label><div class="datebar" style="margin:0">
+      <button type="button" class="pill on" data-lday="${today}">Today</button><button type="button" class="pill" data-lday="${tom}">Tomorrow</button>
+      </div>
+      <label for="lv-pick" class="note" style="display:block;margin:10px 0 4px">Or pick a date</label>
+      <input class="input" type="date" id="lv-pick" value="${today}" min="${today}" max="${addDays(today, 62)}">
+      <div class="note" id="lv-day" style="margin-top:6px">${esc(dayLong(today))}</div></div>
+    <div class="field"><label for="lv-note">Reason (optional)</label><input class="input" id="lv-note" placeholder="${kind === 'leave' ? 'e.g. Family function' : 'e.g. Hospital visit in the afternoon'}"></div>
+    <div class="err" id="lv-err"></div>
+    <button class="btn btn-primary btn-block" id="lv-go">${icon('check')}${kind === 'leave' ? 'Save leave' : 'Save half day'}</button>`);
+  let day = today;
+  const pick = (v) => { day = v; $('#lv-day').textContent = dayLong(v); $('#lv-pick').value = v; document.querySelectorAll('[data-lday]').forEach((p) => p.classList.toggle('on', p.dataset.lday === v)); };
+  document.querySelectorAll('[data-lday]').forEach((b) => b.onclick = () => pick(b.dataset.lday));
+  $('#lv-pick').onchange = $('#lv-pick').oninput = (e) => { const v = e.target.value; if (!v) return; if (v < today) { $('#lv-err').textContent = 'Pick today or a later day'; return; } $('#lv-err').textContent = ''; pick(v); };
+  $('#lv-go').onclick = async (e) => {
+    e.target.disabled = true;
+    try {
+      await api('/api/att/punch', { method: 'POST', body: { kind, day, note: $('#lv-note').value } });
+      closeSheet(); toast(`${kind === 'leave' ? 'Leave' : 'Half day'} saved for ${dayLabel(day)}`); attMe();
+    } catch (err) { $('#lv-err').textContent = err.message; e.target.disabled = false; }
+  };
+}
+
+// ---------- admin: today board ----------
+const attUsers = (users, rows) => users.filter((u) => u.status === 'active' && (u.role !== 'admin' || rows.some((r) => r.user_id == u.id)));
+async function attBoard() {
+  const d = await api('/api/att/board' + (attState.day ? '?day=' + attState.day : ''));
+  const day = d.day; attState.day = day; const isToday = day === d.now.today;
+  const users = attUsers(d.users, d.rows);
+  const rowOf = (u) => d.rows.find((r) => r.user_id == u.id) || null;
+  const cnt = { in: 0, out: 0, none: 0, leave: 0 };
+  users.forEach((u) => { const [, c] = dayStatus(rowOf(u)); if (c === 'att-in') cnt.in++; else if (c === 'att-leave') cnt.leave++; else if (c === 'att-none' || c === 'att-half') cnt.none++; else cnt.out++; });
+  $('#att-body').innerHTML = `
+    <div class="att-mnav" style="margin-bottom:12px"><button class="icon-btn" data-dnav="-1" aria-label="Previous day">${icon('back')}</button>
+      <label class="att-dpick"><b>${isToday ? 'Today' : esc(dayLabel(day))}</b><small>${esc(dayLong(day))}</small><input type="date" id="att-dpick" value="${day}" max="${d.now.today}"></label>
+      <button class="icon-btn flip" data-dnav="1" aria-label="Next day" ${isToday ? 'disabled' : ''}>${icon('back')}</button></div>
+    <div class="stats">
+      <div class="stat"><div class="bar" style="background:var(--ok)"></div><b>${cnt.in}</b><span>In now</span></div>
+      <div class="stat"><div class="bar" style="background:var(--info)"></div><b>${cnt.out}</b><span>Out / done</span></div>
+      <div class="stat"><div class="bar" style="background:var(--danger)"></div><b>${cnt.none}</b><span>Not marked</span></div>
+      <div class="stat"><div class="bar" style="background:var(--warn)"></div><b>${cnt.leave}</b><span>Leave</span></div>
+    </div>
+    <section class="panel">${users.length ? users.map((u) => { const r = rowOf(u); const [st, c] = dayStatus(r); return `
+      <div class="urow tap" data-edit-user="${u.id}">
+        <div class="avatar">${esc(initials(u.name))}</div>
+        <div class="who"><b>${esc(u.name)}</b><small>${timesLine(r, '<br>') || (r?.half ? 'Half day' : 'No entry yet')}${r && dayMins(r) ? ' · ' + hm(dayMins(r)) : ''}</small></div>
+        <span class="att-st ${c}">${esc(st)}</span></div>`; }).join('') : '<div class="empty">No active staff yet.</div>'}</section>
+    <p class="note">Tap a person to fix a wrong or missed entry. Every change is recorded.</p>`;
+  document.querySelectorAll('[data-dnav]').forEach((b) => b.onclick = () => { attState.day = addDays(day, Number(b.dataset.dnav)); attBoard(); });
+  openPickerOnTap($('#att-dpick'));
+  $('#att-dpick').onchange = (e) => { if (e.target.value) { attState.day = e.target.value; attBoard(); } };
+  document.querySelectorAll('[data-edit-user]').forEach((el) => el.onclick = () => {
+    const u = users.find((x) => x.id == el.dataset.editUser); editDaySheet(u, day, rowOf(u), attBoard);
+  });
+}
+
+// ---------- admin: fix a day ----------
+async function editDaySheet(u, day, r, reload) {
+  r = r || {};
+  const hhmm = (t) => (t ? String(t).slice(0, 5) : '');
+  openSheet(`<h3>${esc(u.name)}</h3><p class="sub">${esc(dayLong(day))}</p>
+    <div class="att-edit">
+      ${ATT_KINDS.map(([k, l]) => `<div class="field"><label for="ed-${k}">${l}</label><div class="att-time"><input class="input" type="time" id="ed-${k}" value="${hhmm(r[k])}"><button type="button" class="att-clear" data-clear="ed-${k}" aria-label="Clear ${l}">✕</button></div></div>`).join('')}
+    </div>
+    <div class="att-checks"><label><input type="checkbox" id="ed-half" ${r.half ? 'checked' : ''}> Half day</label><label><input type="checkbox" id="ed-leave" ${r.on_leave ? 'checked' : ''}> Leave</label></div>
+    <div class="field"><label for="ed-note">Note</label><input class="input" id="ed-note" value="${esc(r.note || '')}" placeholder="e.g. Sick leave"></div>
+    <div class="field"><label for="ed-reason">Why are you changing it?</label><input class="input" id="ed-reason" placeholder="e.g. Forgot to mark Out"></div>
+    <div class="err" id="ed-err"></div>
+    <button class="btn btn-primary btn-block" id="ed-go">${icon('check')}Save</button>
+    <div id="ed-hist" class="att-hist"></div>`);
+  document.querySelectorAll('[data-clear]').forEach((b) => b.onclick = () => { $('#' + b.dataset.clear).value = ''; });
+  $('#ed-go').onclick = async (e) => {
+    const body = { user_id: u.id, day, half: $('#ed-half').checked, on_leave: $('#ed-leave').checked, note: $('#ed-note').value, reason: $('#ed-reason').value };
+    ATT_KINDS.forEach(([k]) => (body[k] = $('#ed-' + k).value));
+    if (body.on_leave && ATT_KINDS.some(([k]) => body[k])) { $('#ed-err').textContent = 'Clear the times before marking leave, or untick Leave.'; return; }
+    e.target.disabled = true;
+    try { await api('/api/att/edit', { method: 'POST', body }); closeSheet(); toast('Saved'); reload(); }
+    catch (err) { $('#ed-err').textContent = err.message; e.target.disabled = false; }
+  };
+  try {
+    const { edits } = await api(`/api/att/edits?user_id=${encodeURIComponent(u.id)}&day=${day}`);
+    if ($('#ed-hist') && edits.length) $('#ed-hist').innerHTML = `<h4>Change history</h4>${edits.map((x) => `<div class="att-h"><b>${esc(x.field)}</b>: ${esc(x.old_value || 'empty')} → ${esc(x.new_value || 'empty')}<small>${esc(x.user_name || '')} · ${fmtDT(x.created_at)}${x.reason ? ' · ' + esc(x.reason) : ''}</small></div>`).join('')}`;
+  } catch {}
+}
+
+// ---------- admin: month & salary ----------
+async function attMonth() {
+  const d = await api('/api/att/month' + (attState.month ? '?month=' + attState.month : ''));
+  const month = d.month; attState.month = month;
+  const users = attUsers(d.users, d.rows);
+  const sums = users.map((u) => ({ u, s: calcMonth(month, d.rows.filter((r) => r.user_id == u.id), d.pay.find((p) => p.user_id == u.id), d.extras.find((x) => x.user_id == u.id)) }));
+  const total = sums.reduce((n, x) => n + (x.s.hasPay ? x.s.payable : 0), 0);
+  $('#att-body').innerHTML = `
+    <div class="att-mnav" style="margin-bottom:12px"><button class="icon-btn" data-mnav="-1" aria-label="Previous month">${icon('back')}</button><b>${esc(monthName(month))}</b><button class="icon-btn flip" data-mnav="1" aria-label="Next month">${icon('back')}</button></div>
+    <button class="btn btn-ok btn-block" id="att-xl" style="margin-bottom:12px">${icon('dl')}Download ${esc(monthName(month))} Excel</button>
+    <section class="panel">
+      <h4>Staff <span style="text-transform:none;letter-spacing:0;font-weight:600">Total payable ${money(total)}</span></h4>
+      ${sums.length ? sums.map(({ u, s }) => `<div class="urow tap" data-staff="${u.id}">
+        <div class="avatar">${esc(initials(u.name))}</div>
+        <div class="who"><b>${esc(u.name)}</b><small>${s.present} days · ${s.half} half · ${s.leave} leave · ${Math.floor(s.totalMins / 60)} h${s.otMins ? ` · OT ${hm(s.otMins)}` : ''}</small></div>
+        <div class="att-pay">${s.hasPay ? `${money(s.payable)}<small>payable</small>` : '<span class="tag">Set salary</span>'}</div></div>`).join('') : '<div class="empty">No staff yet.</div>'}
+    </section>
+    <section class="panel" id="att-geo"><h4>Location check</h4><div class="note">Loading…</div></section>`;
+  bindMonthNav(() => attMonth());
+  document.querySelectorAll('[data-staff]').forEach((el) => el.onclick = () => { location.hash = `#/att/staff/${el.dataset.staff}/${month}`; });
+  $('#att-xl').onclick = (e) => downloadExcel(month, sums, e.currentTarget);
+  geoPanel();
+}
+
+async function attStaff(uid, month) {
+  month = month || attState.month; attState.month = month;
+  const d = await api('/api/att/month' + (month ? '?month=' + month : ''));
+  month = d.month;
+  const u = d.users.find((x) => x.id == uid); if (!u) throw new Error('Staff member not found');
+  const pay = d.pay.find((p) => p.user_id == uid); const extra = d.extras.find((x) => x.user_id == uid);
+  const rows = d.rows.filter((r) => r.user_id == uid);
+  const s = calcMonth(month, rows, pay, extra);
+  const line = (l, v, cls = '') => `<div class="att-l ${cls}"><span>${l}</span><b>${v}</b></div>`;
+  $('#att-body').innerHTML = `
+    <button class="back" id="att-back">${icon('back')}All staff</button>
+    <section class="panel">
+      <div class="dhead"><h1>${esc(u.name)}</h1><span class="note">${esc(monthName(month))}</span></div>
+      ${s.hasPay ? `<div class="att-big">${money(s.afterLeave)}<small>Salary after leave (like the sheet's salary cell)</small></div>
+      <div class="att-lines">
+        ${line('Salary', money(s.salary))}
+        ${line(`Leave cut: ${s.leave} leave + ${s.half} half day − ${s.free} free = ${s.cutDays} day(s) × ${money(s.perDay)}`, '− ' + money(s.deduction), 'neg')}
+        ${line(`Bonus extra hours (OT ${hm(s.otMins)})`, '+ ' + money(s.otBonus))}
+        ${line(`Bonus Sunday (${s.sundays} paid${s.sundays !== s.sundaysWorked ? `, ${s.sundaysWorked} worked` : ''})`, '+ ' + money(s.sundayBonus))}
+        ${line('Bonus special allowance', '+ ' + money(s.allowance))}
+        ${line('Bonus leave exemption', '+ ' + money(s.exemption))}
+        ${s.other ? line('Bonus ' + esc(extra?.other_label || 'other'), '+ ' + money(s.other)) : ''}
+        ${line('Loan', '− ' + money(s.loan), 'neg')}
+        ${line('Payable (salary receipt)', money(s.payable), 'tot')}
+        ${extra?.loan_balance != null && extra?.loan_balance !== '' ? line('Loan balance', money(extra.loan_balance)) : ''}
+      </div>` : '<p class="note">No salary set yet. Tap Salary rules to add it.</p>'}
+      <div class="att-row2" style="margin-top:12px"><button class="btn btn-ghost" id="att-rules">${icon('edit')}Salary rules</button><button class="btn btn-ghost" id="att-extras">${icon('plus')}Bonus & loan</button></div>
+    </section>
+    ${monthPanel(month, s, true, null)}`;
+  $('#att-back').onclick = () => { location.hash = '#/att/month'; };
+  document.querySelectorAll('[data-mnav]').forEach((b) => b.onclick = () => { location.hash = `#/att/staff/${uid}/${addMonths(month, Number(b.dataset.mnav))}`; });
+  const reload = () => attStaff(uid, month);
+  document.querySelectorAll('[data-edit-day]').forEach((el) => el.onclick = () => editDaySheet(u, el.dataset.editDay, rows.find((r) => r.day === el.dataset.editDay), reload));
+  $('#att-rules').onclick = () => paySheet(u, pay, reload);
+  $('#att-extras').onclick = () => extrasSheet(u, month, extra, reload);
+}
+
+const numField = (id, label, v, ph = '', hint = '') => `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" inputmode="decimal" value="${v ?? ''}" placeholder="${ph}">${hint ? `<div class="note" style="margin-top:4px">${hint}</div>` : ''}</div>`;
+const numVal = (id) => { const v = $('#' + id).value.trim(); return v === '' ? null : Number(v); };
+function paySheet(u, p, reload) {
+  p = p || {};
+  openSheet(`<h3>Salary rules · ${esc(u.name)}</h3><p class="sub">Used for every month until you change it.</p>
+    ${numField('ps-sal', 'Monthly salary (₹)', p.salary, 'e.g. 15000')}
+    ${numField('ps-free', 'Free leave days per month', p.free_leaves ?? 1, '1', 'Leave over this is cut. A half day counts as 0.5. Your sheet uses 1.')}
+    ${numField('ps-day', 'Cut per leave day (₹)', p.per_day, 'Empty = salary ÷ 30', 'Leave empty to use salary ÷ 30 (₹500 for ₹15,000).')}
+    ${numField('ps-ot', 'Bonus per extra hour (₹)', p.ot_rate ?? 70, '70', 'Hours over the working hours in a day are added up for the month and rounded to the nearest hour.')}
+    ${numField('ps-hrs', 'Working hours per day', p.work_hours ?? 8, '8')}
+    ${numField('ps-sun', 'Bonus per Sunday worked (₹)', p.sunday_rate ?? 400, '400')}
+    <div class="err" id="ps-err"></div><button class="btn btn-primary btn-block" id="ps-go">${icon('check')}Save</button>`);
+  $('#ps-go').onclick = async (e) => {
+    const body = { user_id: u.id, salary: numVal('ps-sal'), free_leaves: numVal('ps-free'), per_day: numVal('ps-day'), ot_rate: numVal('ps-ot'), work_hours: numVal('ps-hrs'), sunday_rate: numVal('ps-sun') };
+    if (!(body.salary > 0)) { $('#ps-err').textContent = 'Enter the monthly salary'; return; }
+    if (Object.values(body).some((v) => typeof v === 'number' && (!Number.isFinite(v) || v < 0))) { $('#ps-err').textContent = 'Use numbers only'; return; }
+    e.target.disabled = true;
+    try { await api('/api/att/pay', { method: 'POST', body }); closeSheet(); toast('Salary rules saved'); reload(); }
+    catch (err) { $('#ps-err').textContent = err.message; e.target.disabled = false; }
+  };
+}
+function extrasSheet(u, month, x, reload) {
+  x = x || {};
+  openSheet(`<h3>Bonus & loan · ${esc(monthName(month))}</h3><p class="sub">${esc(u.name)}. Only for this month, like the salary receipt in your sheet.</p>
+    ${numField('ex-al', 'Bonus (special allowance) ₹', x.allowance, '0')}
+    ${numField('ex-le', 'Bonus (leave exemption) ₹', x.leave_exemption, '0')}
+    <div class="att-row2" style="margin-bottom:14px"><div>${numField('ex-ob', 'Other bonus ₹', x.other_bonus, '0')}</div><div class="field"><label for="ex-ol">Other bonus name</label><input class="input" id="ex-ol" value="${esc(x.other_label || '')}" placeholder="e.g. Night duty"></div></div>
+    ${numField('ex-sun', 'Sundays to pay', x.sunday_days, 'Empty = count Sundays worked', 'Leave empty to count the Sundays they marked In.')}
+    ${numField('ex-ln', 'Loan cut this month ₹', x.loan, '0')}
+    ${numField('ex-lb', 'Loan balance after this month ₹', x.loan_balance, '')}
+    <div class="err" id="ex-err"></div><button class="btn btn-primary btn-block" id="ex-go">${icon('check')}Save</button>`);
+  $('#ex-go').onclick = async (e) => {
+    const body = { user_id: u.id, month, allowance: numVal('ex-al'), leave_exemption: numVal('ex-le'), other_bonus: numVal('ex-ob'), other_label: $('#ex-ol').value, loan: numVal('ex-ln'), loan_balance: numVal('ex-lb'), sunday_days: numVal('ex-sun') };
+    if (Object.values(body).some((v) => typeof v === 'number' && !Number.isFinite(v))) { $('#ex-err').textContent = 'Use numbers only'; return; }
+    e.target.disabled = true;
+    try { await api('/api/att/extras', { method: 'POST', body }); closeSheet(); toast('Saved'); reload(); }
+    catch (err) { $('#ex-err').textContent = err.message; e.target.disabled = false; }
+  };
+}
+
+// ---------- admin: optional "near the office" check (off by default) ----------
+async function geoPanel() {
+  const box = $('#att-geo'); if (!box) return;
+  let s; try { s = (await api('/api/att/settings')).settings; } catch (e) { box.innerHTML = `<h4>Location check</h4><p class="note">${esc(e.message)}</p>`; return; }
+  box.innerHTML = `<h4>Location check <span class="att-st ${s.geo_required ? 'att-in' : 'att-none'}">${s.geo_required ? 'On' : 'Off'}</span></h4>
+    <p class="note" style="margin-top:0">${s.geo_required ? `Staff can only mark In within ${s.radius_m} m of the office.` : 'Staff can mark In from anywhere. Turn this on to allow In only near the office.'}${s.office_lat != null ? ' Office location is saved.' : ''}</p>
+    <div class="att-row2"><button class="btn btn-ghost" id="geo-here">${icon('pin')}Use my location as office</button>
+    <button class="btn ${s.geo_required ? 'btn-danger' : 'btn-ghost'}" id="geo-tog" ${s.office_lat == null && !s.geo_required ? 'disabled' : ''}>${s.geo_required ? 'Turn off' : 'Turn on'}</button></div>`;
+  const save = async (body, msg) => { try { await api('/api/att/settings', { method: 'POST', body: { ...s, ...body } }); toast(msg); geoPanel(); } catch (e) { toast(e.message, true); } };
+  $('#geo-here').onclick = async (e) => {
+    e.currentTarget.disabled = true; const pos = await getPosition();
+    if (!pos) { toast('Could not get your location. Allow location and try again.', true); e.currentTarget.disabled = false; return; }
+    save({ office_lat: pos.lat, office_lng: pos.lng }, 'Office location saved');
+  };
+  $('#geo-tog').onclick = () => save({ geo_required: !s.geo_required }, s.geo_required ? 'Location check turned off' : 'Location check turned on');
+}
+
+// ---------- Excel export (same layout as the "OCT Attendance" sheet) ----------
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = EXCELJS_URL;
+    s.onload = () => (window.ExcelJS ? res(window.ExcelJS) : rej(new Error('Could not load the Excel tool')));
+    s.onerror = () => rej(new Error('Could not load the Excel tool. Check your internet and try again.'));
+    document.head.appendChild(s);
+  });
+}
+const xlSerial = (s) => { const [y, m, d] = s.split('-').map(Number); return (Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 864e5; };
+const xlTime = (t) => (t ? tMin(t) / 1440 : null);
+async function buildWorkbook(month, sums) {
+  const ExcelJS = await loadExcelJS();
+  const wb = new ExcelJS.Workbook(); wb.creator = 'FibreDesk';
+  const head = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF346378' } };
+  const white = { color: { argb: 'FFFFFFFF' }, bold: true };
+  const thin = { style: 'thin', color: { argb: 'FF9CA3AF' } }; const box = { top: thin, left: thin, bottom: thin, right: thin };
+  const used = new Set();
+  const sheetName = (n) => { let b = firstName(n).toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 3) || 'STF'; let k = b, i = 2; while (used.has(k)) k = b + i++; used.add(k); return k; };
+  const sm = wb.addWorksheet('SUMMARY'); // first tab
+  const summary = [];
+  for (const { u, s } of sums) {
+    const ws = wb.addWorksheet(sheetName(u.name), { views: [{ state: 'frozen', ySplit: 4 }] });
+    const last = 4 + s.days.length;
+    const free = s.free, per = Math.round(s.perDay * 100) / 100;
+    ws.columns = [{ width: 14 }, { width: 10.5 }, { width: 10.5 }, { width: 8 }, { width: 8 }, { width: 10.5 }, { width: 10.5 }, { width: 10.5 }, { width: 9 }, { width: 26 }, { width: 13 }, { width: 14 }, { width: 13 }, { width: 24 }];
+    const c = (a) => ws.getCell(a);
+    c('C1').value = 'Mr.' + String(u.name).toUpperCase(); c('C1').font = { bold: true, size: 14 };
+    ws.mergeCells('F1:G1'); c('F1').value = ' Starting:'; c('H1').value = xlSerial(month + '-01'); c('H1').numFmt = 'd-mmm-yy';
+    c('J1').value = { formula: '_xlfn.NETWORKDAYS.INTL(H1,H2,11)', result: s.workdays };
+    c('K1').value = { formula: 'UPPER(TEXT(H1,"mmmm yyyy"))', result: monthName(month).toUpperCase() };
+    ws.mergeCells('A2:B2'); c('A2').value = 'Total Hrs:'; c('A2').font = { bold: true };
+    c('C2').value = { formula: `SUM(H5:H${last})`, result: s.totalMins / 1440 }; c('C2').numFmt = '[h]:mm';
+    c('D2').value = 'salary '; c('E2').value = s.salary; c('E2').numFmt = '#,##0';
+    ws.mergeCells('F2:G2'); c('F2').value = 'ENDING '; c('H2').value = { formula: 'EOMONTH(H1,0)', result: xlSerial(s.days[s.days.length - 1].day) }; c('H2').numFmt = 'd-mmm-yy';
+    c('J2').value = (s.workHours || 8) / 24; c('J2').numFmt = '[h]:mm';
+    ws.mergeCells('A3:B3'); c('A3').value = 'HALF DAY'; c('A3').font = { bold: true };
+    c('C3').value = { formula: `COUNTIF(D5:D${last},TRUE)`, result: s.half };
+    ws.mergeCells('D3:E3'); c('D3').value = 'LEAVE '; c('D3').font = { bold: true };
+    c('F3').value = { formula: `COUNTIF(E5:E${last},TRUE)`, result: s.leave };
+    ws.mergeCells('G3:H3'); c('G3').value = { formula: `E2-MAX(0,F3+0.5*C3-${free})*${per}+K13`, result: Math.round(s.afterLeave * 100) / 100 }; c('G3').numFmt = '#,##0'; c('G3').font = { bold: true, color: { argb: 'FF0B7A3B' } };
+    c('I3').value = { formula: `SUM(I5:I${last})`, result: s.otMins / 1440 }; c('I3').numFmt = '[h]:mm';
+    ['Date', 'Time\nIn', 'Time\nOut', 'HALF', 'LEAVE', 'Time\nIn', 'Time\nOut', 'Total\nHrs', 'OT', 'SUNDAY '].forEach((h, i) => {
+      const cell = ws.getRow(4).getCell(i + 1); cell.value = h; cell.fill = head; cell.font = white; cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; cell.border = box;
+    });
+    ws.getRow(4).height = 30;
+    c('K4').value = s.sundays; c('K4').font = { bold: true };
+    c('N4').value = 'NOTE'; c('N4').fill = head; c('N4').font = white; c('N4').border = box;
+    s.days.forEach((x, i) => {
+      const n = 5 + i; const row = ws.getRow(n); const r = x.r || {};
+      row.getCell(1).value = xlSerial(x.day); row.getCell(1).numFmt = 'ddd d/m';
+      [[2, 'morning_in'], [3, 'morning_out'], [6, 'afternoon_in'], [7, 'afternoon_out']].forEach(([col, k]) => { if (r[k]) { row.getCell(col).value = xlTime(r[k]); row.getCell(col).numFmt = 'h:mm AM/PM'; } });
+      row.getCell(4).value = !!r.half; row.getCell(5).value = !!r.on_leave;
+      row.getCell(8).value = { formula: `IF(AND(B${n}<>"",C${n}<>""),C${n}-B${n},0)+IF(AND(F${n}<>"",G${n}<>""),G${n}-F${n},0)`, result: x.mins / 1440 }; row.getCell(8).numFmt = '[h]:mm';
+      row.getCell(9).value = { formula: `IF(H${n}>$J$2,H${n}-$J$2,"")`, result: x.ot ? x.ot / 1440 : '' }; row.getCell(9).numFmt = '[h]:mm';
+      if (r.note) row.getCell(14).value = r.note;
+      for (let col = 1; col <= 9; col++) { const cell = row.getCell(col); cell.border = box; cell.alignment = { horizontal: 'center' }; }
+      if (isSunday(x.day)) for (let col = 1; col <= 9; col++) row.getCell(col).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDE68A' } };
+      if (r.on_leave) row.getCell(5).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFECACA' } };
+      if (r.half) row.getCell(4).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFED7AA' } };
+    });
+    // salary receipt block (columns J–M), as in the sheet
+    c('J6').value = 'SALARY RECEIPT'; c('J6').font = { bold: true }; c('K6').value = '-'; c('L6').value = { formula: 'K1', result: monthName(month).toUpperCase() };
+    c('J8').value = { formula: 'C1', result: 'Mr.' + String(u.name).toUpperCase() }; c('J8').font = { bold: true };
+    const rc = [
+      [10, 'SALARY ', { formula: 'E2', result: s.salary }],
+      [11, 'Bonus (SPECIAL ALLOWANCE)', s.allowance],
+      [12, 'Bonus SUNDAY', { formula: `K4*${s.sundayRate}`, result: s.sundayBonus }],
+      [13, 'Bonus EXTRA HOURS', { formula: `IF(I3<TIME(0,30,0),0,INT((I3+TIME(0,30,0))*24))*${s.otRate}`, result: s.otBonus }],
+      [14, 'Bonus (LEAVE EXEMPTION)', s.exemption],
+      [15, 'Bonus ' + (s.otherLabel || 'OTHER').toUpperCase(), s.other],
+    ];
+    rc.forEach(([n, l, v]) => { c('J' + n).value = l; c('K' + n).value = v; c('K' + n).numFmt = '#,##0'; c('J' + n).border = box; c('K' + n).border = box; });
+    c('J16').value = 'Deduction for leave'; c('K16').value = { formula: `MAX(0,F3+0.5*C3-${free})`, result: s.cutDays }; c('L16').value = `X ${per} =`; c('M16').value = { formula: `K16*${per}`, result: s.deduction }; c('M16').numFmt = '#,##0';
+    c('J17').value = 'LOAN '; c('K17').value = s.loan; c('L17').value = 'LOAN BALANCE '; c('M17').value = s.loanBalance != null && s.loanBalance !== '' ? Number(s.loanBalance) : null;
+    c('J18').value = 'Payable '; c('J18').font = { bold: true }; c('K18').value = { formula: 'SUM(K10:K15)-M16-K17', result: Math.round(s.payable * 100) / 100 }; c('K18').numFmt = '#,##0'; c('K18').font = { bold: true, color: { argb: 'FF0B7A3B' } };
+    ['J16', 'K16', 'L16', 'M16', 'J17', 'K17', 'L17', 'M17', 'J18', 'K18'].forEach((a) => (c(a).border = box));
+    summary.push({ name: u.name, sheet: ws.name, s });
+  }
+  // summary tab
+  sm.columns = [{ width: 22 }, { width: 11 }, { width: 11 }, { width: 10 }, { width: 10 }, { width: 11 }, { width: 10 }, { width: 10 }, { width: 16 }, { width: 13 }];
+  sm.getCell('A1').value = 'ATTENDANCE ' + monthName(month).toUpperCase(); sm.getCell('A1').font = { bold: true, size: 14 };
+  ['Name', 'Salary', 'Days worked', 'Half days', 'Leaves', 'Total Hrs', 'OT', 'Sundays', 'Salary after leave', 'Payable'].forEach((h, i) => { const cell = sm.getRow(3).getCell(i + 1); cell.value = h; cell.fill = head; cell.font = white; cell.border = box; cell.alignment = { wrapText: true, horizontal: 'center' }; });
+  summary.forEach(({ name, sheet, s }, i) => {
+    const row = sm.getRow(4 + i); const q = `'${sheet}'!`;
+    const vals = [name, { formula: q + 'E2', result: s.salary }, s.present, { formula: q + 'C3', result: s.half }, { formula: q + 'F3', result: s.leave }, { formula: q + 'C2', result: s.totalMins / 1440 }, { formula: q + 'I3', result: s.otMins / 1440 }, { formula: q + 'K4', result: s.sundays }, { formula: q + 'G3', result: s.afterLeave }, { formula: q + 'K18', result: s.payable }];
+    vals.forEach((v, j) => { const cell = row.getCell(j + 1); cell.value = v; cell.border = box; });
+    [2, 9, 10].forEach((j) => (row.getCell(j).numFmt = '#,##0')); [6, 7].forEach((j) => (row.getCell(j).numFmt = '[h]:mm'));
+  });
+  return wb;
+}
+async function downloadExcel(month, sums, btn) {
+  const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = `${icon('clock')}Preparing Excel…`;
+  try {
+    const list = sums.filter(({ s }) => s.hasPay || s.days.some((x) => x.r));
+    if (!list.length) throw new Error('Nobody has attendance in this month yet');
+    const wb = await buildWorkbook(month, list);
+    const buf = await wb.xlsx.writeBuffer();
+    const name = `${dParse(month + '-01').toLocaleDateString('en-IN', { month: 'short' }).toUpperCase()} Attendance SMN-${month.slice(0, 4)}.xlsx`;
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (window.DEMO?.saveFile) await window.DEMO.saveFile(blob, name);
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60e3); }
+    toast('Excel downloaded');
+  } catch (e) { toast(e.message, true); }
+  btn.disabled = false; btn.innerHTML = label;
+}
+
+window.renderAttendance = renderAttendance;
+window.FD_ATT = { calcMonth, buildWorkbook };
 
 </script><script>
 'use strict';
@@ -815,6 +1493,7 @@ const I = {
   eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
   sms: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/>',
+  att: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l3 2"/><path d="m16 19 2 2 4-4"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
 };
 const BRAND = 'Smart Media Networks';
@@ -822,6 +1501,7 @@ const ROLE = { engineer: 'Field engineer', staff: 'Office staff', admin: 'Admin'
 const roleName = (r) => ROLE[r] || r;
 const LOGO = window.FD_LOGO || 'icons/logo.png';
 const EMBLEM = window.FD_EMBLEM || 'icons/emblem.png';
+const APP_VERSION = '3.0 (attendance)';
 const SLA_HOURS = 4; // open longer than this shows in red
 const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 
@@ -897,6 +1577,7 @@ function render() {
   if (!state.user) return renderAuth();
   if (page === 't' && id) return renderDetail(Number(id));
   if (page === 'users' && isManager()) return renderUsers();
+  if (page === 'att' && window.renderAttendance) return window.renderAttendance();
   return renderList();
 }
 
@@ -915,7 +1596,7 @@ function shell(title, body, active, extraTop = '') {
       <button data-go="mine" class="${active === 'mine' ? 'on' : ''}">${icon('wrench')}My jobs</button>
       <button class="fab" id="new-btn" aria-label="New ticket">${icon('plus')}</button>
       ${isManager() ? `<button data-go="users" class="badge-dot ${active === 'users' ? 'on' : ''}" id="nav-users">${icon('users')}Team</button>` : `<button data-go="refresh">${icon('refresh')}Refresh</button>`}
-      <button id="me-btn2">${icon('user')}Account</button>
+      <button data-go="att" class="${active === 'att' ? 'on' : ''}">${icon('att')}Attendance</button>
     </nav>`;
   document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => {
     const g = b.dataset.go;
@@ -925,9 +1606,9 @@ function shell(title, body, active, extraTop = '') {
     else location.hash = '#/' + g;
   });
   $('#new-btn').onclick = openNewTicket;
-  $('#me-btn').onclick = $('#me-btn2').onclick = openAccount;
-  if (isManager()) api('/api/users').then((d) => {
-    const n = d.users.filter((u) => u.status === 'pending').length;
+  $('#me-btn').onclick = openAccount;
+  if (isManager()) Promise.all([api('/api/users'), state.user.role === 'admin' ? api('/api/pwrequests').catch(() => ({ requests: [] })) : { requests: [] }]).then(([d, r]) => {
+    const n = d.users.filter((u) => u.status === 'pending').length + r.requests.length;
     if (n) $('#nav-users')?.setAttribute('data-n', n);
   }).catch(() => {});
 }
@@ -1010,6 +1691,7 @@ async function renderList() {
   `, f.mine ? 'mine' : 'tickets');
 
   document.querySelectorAll('[data-day]').forEach((b) => b.onclick = () => { f.day = b.dataset.day; renderList(); });
+  openPickerOnTap($('#pick'));
   $('#pick').onchange = (e) => { if (e.target.value) { f.day = e.target.value; renderList(); } };
   $('#reload').onclick = () => { renderList(); };
   let qt; $('#q').oninput = (e) => { clearTimeout(qt); qt = setTimeout(() => { f.q = e.target.value; loadList(); }, 250); };
@@ -1118,33 +1800,23 @@ async function engineerOf(t) {
 function smsSheet(t, eng, title) {
   openSheet(`<h3>${esc(title || 'Send SMS')}</h3><p class="sub">Tap a button: Messages opens with the text ready, then press Send. It goes from your own SIM.</p>
     <div class="sms-row">
-      ${eng?.phone ? `<button class="btn btn-ok btn-block" id="sms-both">${icon('sms')}Send both SMS</button><p class="sms-or">or send one at a time</p>` : ''}
-      <a class="btn btn-primary btn-block" href="${smsHref(t.mobile, customerSms(t, eng))}">${icon('sms')}SMS customer · ${esc(t.mobile)}</a>
-      ${eng ? (eng.phone ? `<a class="btn btn-info btn-block" href="${smsHref(eng.phone, engineerSms(t))}">${icon('sms')}SMS engineer · ${esc(eng.name)}</a>` : `<p class="note">${esc(eng.name)} has no mobile number saved, so no SMS to the engineer.</p>`) : '<p class="note">No engineer assigned yet. Assign one to send the job by SMS.</p>'}
+      <a class="btn btn-primary btn-block" data-sms="cust" href="${smsHref(t.mobile, customerSms(t, eng))}">${icon('sms')}SMS customer · ${esc(t.mobile)}</a>
+      ${eng ? (eng.phone ? `<a class="btn btn-info btn-block" data-sms="eng" href="${smsHref(eng.phone, engineerSms(t))}">${icon('sms')}SMS field engineer · ${esc(eng.name)}</a>` : `<p class="note">${esc(eng.name)} has no mobile number saved, so no SMS to the engineer.</p>`) : '<p class="note">No engineer assigned yet. Assign one to send the job by SMS.</p>'}
       ${trackUrl(t) ? `<button class="btn btn-ghost btn-block" id="cp-track">${icon('nav')}Copy tracking link</button>` : ''}
       <button class="btn btn-ghost btn-block" id="sms-done">Done</button>
     </div>`);
   $('#sms-done').onclick = closeSheet;
-  // One button for both: opens Messages for the customer; when you come back it opens the field engineer's SMS
-  const both = $('#sms-both');
-  if (both) {
-    const custH = smsHref(t.mobile, customerSms(t, eng)), engH = smsHref(eng.phone, engineerSms(t));
-    let stage = 0;
-    const toEngineer = () => {
-      if (stage !== 1 || !document.contains(both)) return;
-      stage = 2; location.href = engH;
-      both.className = 'btn btn-ghost btn-block'; both.innerHTML = `${icon('check')}Both SMS opened`;
-    };
-    both.onclick = () => {
-      if (stage === 0) {
-        stage = 1; location.href = custH;
-        both.className = 'btn btn-ok btn-block btn-next'; both.innerHTML = `${icon('sms')}Next: SMS field engineer`;
-      } else if (stage === 1) toEngineer();
-      else { stage = 0; both.click(); }
-    };
-    const onBack = () => { if (!document.contains(both)) return document.removeEventListener('visibilitychange', onBack); if (document.visibilityState === 'visible') setTimeout(toEngineer, 700); };
-    document.addEventListener('visibilitychange', onBack);
-  }
+  // After tapping, a button turns green with a tick and the time, so you can see both were done (remembered on this phone)
+  const key = (k) => `fd-sms-${t.id}-${k}-${eng?.id || ''}`;
+  const mark = (a, at) => {
+    const who = a.dataset.sms === 'cust' ? 'customer' : 'field engineer';
+    a.className = 'btn btn-ok btn-block sms-done'; a.innerHTML = `<span class="sms-l">${icon('check')}<span>SMS to ${who} opened · ${fmtTime(at)}</span></span><small>Tap again to resend</small>`;
+  };
+  document.querySelectorAll('[data-sms]').forEach((a) => {
+    let at = null; try { at = localStorage.getItem(key(a.dataset.sms)); } catch {}
+    if (at) mark(a, at);
+    a.addEventListener('click', () => { const now = new Date().toISOString(); try { localStorage.setItem(key(a.dataset.sms), now); } catch {} setTimeout(() => mark(a, now), 300); });
+  });
   if ($('#cp-track')) $('#cp-track').onclick = async () => toast((await copyText(trackUrl(t))) ? 'Tracking link copied' : trackUrl(t));
 }
 function copyText(txt) {
@@ -1154,10 +1826,8 @@ function copyText(txt) {
 function openCall(mobile) {
   openSheet(`<h3>Call customer</h3><p class="sub">Tap the number to call, or copy it into your phone dialer.</p>
     <a href="tel:${esc(telNum(mobile))}" target="_top" style="display:block;text-align:center;font-size:30px;font-weight:700;letter-spacing:.04em;color:var(--text);padding:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;user-select:all;-webkit-user-select:all">${esc(mobile)}</a>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <button class="btn btn-primary" id="cp-num">${icon('phone')}Copy number</button>
-      <a class="btn btn-ok" target="_blank" rel="noopener" href="https://wa.me/${waNum(mobile)}">${icon('msg')}WhatsApp</a>
-    </div>`);
+    <button class="btn btn-primary btn-block" id="cp-num">${icon('phone')}Copy number</button>
+    <p class="note" style="text-align:center;margin:10px 0 0">Test version only. In the real app, Call opens the phone dialer directly.</p>`);
   $('#cp-num').onclick = async () => { toast((await copyText(String(mobile))) ? 'Number copied, paste it in your dialer' : 'Long-press the number to copy it'); };
 }
 
@@ -1200,7 +1870,7 @@ async function renderDetail(id) {
     arrive: `<b>${esc(e.user_name)}</b> reached the site`,
     start: `<b>${esc(e.user_name)}</b> started work`,
     close: `<b>${esc(e.user_name)}</b> closed the ticket`,
-    reopen: `<b>${esc(e.user_name)}</b> reopened the ticket`,
+    reopen: e.user_name ? `<b>${esc(e.user_name)}</b> reopened the ticket` : '<b>Customer</b> reopened the ticket (tracking link)',
     note: `<b>${esc(e.user_name)}</b> added a note`,
     photo: `<b>${esc(e.user_name)}</b> added ${esc(e.note)}`,
     edited: `<b>${esc(e.user_name)}</b> edited the details`,
@@ -1474,7 +2144,12 @@ function openSheet(html) {
   root.innerHTML = `<div class="backdrop"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;
   $('.backdrop', root).onclick = (e) => { if (e.target.classList.contains('backdrop')) closeSheet(); };
   pwEnhance(root);
-  setTimeout(() => root.querySelector('input:not([type=file]),textarea')?.focus(), 50);
+  setTimeout(() => root.querySelector('input:not([type=file]):not([type=date]):not([type=time]):not([type=checkbox]),textarea')?.focus(), 50);
+  root.querySelectorAll('input[type=date],input[type=time]').forEach(openPickerOnTap);
+}
+// Desktop browsers only open the calendar from its small icon; open it on any tap
+function openPickerOnTap(inp) {
+  inp.addEventListener('click', () => { try { inp.showPicker?.(); } catch {} });
 }
 function closeSheet() { const r = $('#sheet-root'); if (r) r.innerHTML = ''; }
 
@@ -1546,7 +2221,8 @@ function openAccount() {
     ${isManager() && !window.DEMO ? `<a class="btn btn-ghost btn-block" style="margin-bottom:8px" href="/api/export.csv">${icon('dl')}Export all tickets (CSV / Excel)</a>` : ''}${isManager() && window.DEMO?.exportCsv ? `<button class="btn btn-ghost btn-block" style="margin-bottom:8px" id="exp">${icon('dl')}Export all tickets (CSV / Excel)</button>` : ''}
     ${window.I18N ? `<div style="margin-bottom:8px">${I18N.button().replace('class="lang-btn"', 'class="btn btn-ghost btn-block"')}</div>` : ''}
     <button class="btn btn-ghost btn-block" style="margin-bottom:8px" id="chpw">${icon('lock')}Change password</button>
-    <button class="btn btn-danger btn-block" id="lo">${icon('logout')}Log out</button>`);
+    <button class="btn btn-danger btn-block" id="lo">${icon('logout')}Log out</button>
+    <p class="note" style="text-align:center;margin:12px 0 0">App version ${APP_VERSION}</p>`);
   $('#chpw').onclick = () => passwordSheet('Change password', 'Enter your new password.', (pw) => api('/api/password', { method: 'POST', body: { password: pw } }));
   if ($('#exp')) $('#exp').onclick = () => window.DEMO.exportCsv().catch((e) => toast(e.message, true));
   $('#lo').onclick = async () => { await api('/api/logout', { method: 'POST' }).catch(() => {}); state.user = null; location.hash = ''; render(); };
@@ -1571,14 +2247,16 @@ function openForgot() {
     <div class="field"><label for="fg-u">Username</label><div class="input-icon">${icon('user')}<input class="input" id="fg-u" autocapitalize="none" placeholder="e.g. kaja"></div></div>
     <div class="field"><label for="fg-m">Registered mobile number</label><div class="input-icon">${icon('phone')}<input class="input" id="fg-m" inputmode="tel" placeholder="e.g. 9876543210"></div></div>
     <div class="field"><label for="fg-p">New password</label><div class="input-icon">${icon('lock')}<input class="input" id="fg-p" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div></div>
-    <div class="err" id="fg-err"></div><button class="btn btn-primary btn-block" id="fg-go">Reset password</button>
-    <p class="note" style="margin-top:12px">No mobile number on your account? Ask your admin to reset it from the Team page.</p>`);
+    <div class="err" id="fg-err"></div><button class="btn btn-primary btn-block" id="fg-go">Send reset request</button>
+    <p class="note" style="margin-top:12px">For safety, your admin approves the new password before it works. No mobile number on your account? Ask your admin to reset it from the Team page.</p>`);
   $('#fg-go').onclick = async (e) => {
     const body = { username: $('#fg-u').value, mobile: $('#fg-m').value, password: $('#fg-p').value };
     if (body.password.length < 6) { $('#fg-err').textContent = 'Password must be at least 6 characters'; return; }
     e.target.disabled = true;
     try {
-      await api('/api/reset', { method: 'POST', body }); closeSheet(); toast('Password changed. Log in with the new password.');
+      const d = await api('/api/reset', { method: 'POST', body }); closeSheet();
+      if (d.pending) { const er = $('#auth-err'); if (er) { er.style.color = 'var(--ok)'; er.textContent = d.message || 'Request sent. Ask your admin to approve it.'; } }
+      else toast('Password changed. Log in with the new password.');
       if ($('#f-user')) $('#f-user').value = body.username.trim().toLowerCase();
     } catch (err) { $('#fg-err').textContent = err.message; e.target.disabled = false; }
   };
@@ -1621,9 +2299,14 @@ async function renderTrack(token) {
       <div class="steps">${steps.map(([l, ts, ic], i) => `<div class="step ${ts ? 'done' : ''} ${i === cur ? 'cur' : ''}"><div class="dot">${icon(ts ? 'check' : ic)}</div><b>${l}</b><small>${ts ? fmtTime(ts) : ''}</small></div>`).join('')}</div>
     </section>
     ${t.engineer ? `<section class="panel"><h4>Your engineer</h4><div class="urow" style="border:0;padding:0"><div class="avatar">${esc(initials(t.engineer))}</div><div class="who"><b>${esc(t.engineer)}</b>${t.engineer_phone ? `<small>${esc(t.engineer_phone)}</small>` : ''}</div>${t.engineer_phone && t.status !== 'closed' ? callLink(t.engineer_phone, 'btn btn-ok btn-sm') : ''}</div></section>` : ''}
+    ${t.can_reopen ? `<section class="panel"><h4>Problem not solved?</h4><p class="note" style="margin:0 0 10px">You can reopen this complaint today only.</p><button class="btn btn-danger btn-block" id="tr-reopen">${icon('undo')}Reopen complaint</button></section>` : ''}
     <button class="btn btn-ghost btn-block" id="tr-ref">${icon('refresh')}Refresh</button>
     <p class="note" style="text-align:center;margin-top:14px">${BRAND}</p>`;
   $('#tr-ref').onclick = () => renderTrack(token);
+  if ($('#tr-reopen')) $('#tr-reopen').onclick = () => promptSheet('Reopen complaint', 'Tell us what is still wrong. Our team will contact you.', 'e.g. Internet still not working', 'Reopen complaint', async (reason) => {
+    await api(`/api/track/${encodeURIComponent(token)}/reopen`, { method: 'POST', body: { reason } });
+    closeSheet(); toast('Complaint reopened. We will contact you soon.'); renderTrack(token);
+  }, false);
   document.querySelectorAll('#tr-body [data-call]').forEach((b) => b.onclick = () => openCall(b.dataset.call));
 }
 
@@ -1651,7 +2334,7 @@ function setupAutoRefresh() {
   }, { passive: true });
   document.addEventListener('touchend', () => {
     const p = $('#ptr'); if (y0 == null || !p) return; y0 = null; p.style.height = '0';
-    if (dy > 130) { const [page, id] = route(); if (page === 't' && id) renderDetail(Number(id)); else if ($('#list')) loadList(); toast('Refreshed'); }
+    if (dy > 130) { const [page, id] = route(); if (page === 't' && id) renderDetail(Number(id)); else if (page === 'att' && window.renderAttendance) window.renderAttendance(); else if ($('#list')) loadList(); toast('Refreshed'); }
   });
 }
 
@@ -1677,7 +2360,14 @@ async function renderUsers() {
         admin && u.id !== state.user.id ? `<select class="select" data-role="${u.id}">${['engineer', 'staff', 'admin'].map((r) => `<option ${u.role === r ? 'selected' : ''} value="${r}">${roleName(r)}</option>`).join('')}<option value="__disable">${u.status === 'disabled' ? 'enable' : 'disable'}</option><option value="__pw">reset password</option></select>` :
         `<span class="note">${esc(roleName(u.role))}</span>`}
     </div>`;
+  let reqs = [];
+  if (admin) { try { reqs = (await api('/api/pwrequests')).requests; } catch {} }
   $('#main').innerHTML = `
+    ${reqs.length ? `<section class="panel"><h4>Password reset requests <span class="tag">${reqs.length}</span></h4>${reqs.map((r) => `<div class="urow">
+      <div class="avatar">${esc(initials(r.name))}</div>
+      <div class="who"><b>${esc(r.name)}</b><small>@${esc(r.username)} · asked ${esc(ago(r.created_at))}</small></div>
+      <button class="btn btn-ok btn-sm" data-pwok="${r.id}">Approve</button><button class="btn btn-danger btn-sm" data-pwno="${r.id}">Reject</button></div>`).join('')}
+      <p class="note" style="margin:8px 0 0">Approve only if the person really asked you. Their new password works after you approve.</p></section>` : ''}
     ${pending.length ? `<section class="panel"><h4>Waiting for approval <span class="tag">${pending.length}</span></h4>${pending.map(row).join('')}</section>` : ''}
     <section class="panel"><h4>Team members</h4>${rest.map(row).join('')}</section>
     ${admin ? '<section class="panel" id="usage-box"><h4>Photo storage</h4><div class="note">Checking…</div></section>' : ''}
@@ -1690,6 +2380,9 @@ async function renderUsers() {
   }).catch(() => { const b = $('#usage-box'); if (b) b.innerHTML = '<h4>Photo storage</h4><p class="note">Not available yet. Run the update-2 SQL in Supabase to turn this on.</p>'; });
   const patch = async (id, body) => { try { await api('/api/users/' + id, { method: 'PATCH', body }); toast('Saved'); renderUsers(); } catch (e) { toast(e.message, true); } };
   document.querySelectorAll('[data-approve]').forEach((b) => b.onclick = () => patch(b.dataset.approve, { status: 'active' }));
+  const decide = async (id, approve) => { try { await api('/api/pwrequests/' + id, { method: 'POST', body: { approve } }); toast(approve ? 'Approved. They can log in with the new password.' : 'Request rejected'); renderUsers(); } catch (e) { toast(e.message, true); } };
+  document.querySelectorAll('[data-pwok]').forEach((b) => b.onclick = () => decide(b.dataset.pwok, true));
+  document.querySelectorAll('[data-pwno]').forEach((b) => b.onclick = () => decide(b.dataset.pwno, false));
   document.querySelectorAll('[data-reject]').forEach((b) => b.onclick = () => patch(b.dataset.reject, { status: 'disabled' }));
   document.querySelectorAll('[data-role]').forEach((s) => s.onchange = () => {
     const u = users.find((x) => x.id == s.dataset.role);
